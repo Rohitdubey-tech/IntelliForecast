@@ -87,7 +87,7 @@ def engineer_features(
         )
 
     # Calendar features
-    work["day_of_week"] = work["date"].dt.dayofweek
+    work["day_of_week"] = work["date"].dt.day_of_week
     work["week_of_year"] = work["date"].dt.isocalendar().week.astype(int)
     work["month"] = work["date"].dt.month
     work["quarter"] = work["date"].dt.quarter
@@ -140,7 +140,7 @@ def build_single_step_feature_row(
         return float(np.std(window, ddof=1)) if len(window) >= 2 else 0.0
 
     price_chg = ((unit_price - prev_price) / prev_price) if prev_price > 0 else 0.0
-    dow = int(target_date.dayofweek)
+    dow = int(target_date.day_of_week)
 
     return {
         "lag_1": get_lag(1),
