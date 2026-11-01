@@ -14,7 +14,7 @@ def run_eda(df: pd.DataFrame) -> dict[str, Any]:
     work["date"] = pd.to_datetime(work["date"])
     work["revenue"] = work["units_sold"] * work["unit_price"]
     work["day_of_week"] = work["date"].dt.day_name()
-    work["day_num"] = work["date"].dt.dayofweek
+    work["day_num"] = work["date"].dt.day_of_week
     work["month"] = work["date"].dt.strftime("%Y-%m")
     work["month_num"] = work["date"].dt.month
     work["week"] = work["date"].dt.to_period("W").apply(lambda p: p.start_time.strftime("%Y-%m-%d"))
@@ -122,7 +122,7 @@ def run_eda(df: pd.DataFrame) -> dict[str, Any]:
     if "holiday_flag" in work.columns:
         hol_col = work["holiday_flag"].fillna(0).astype(int)
     else:
-        hol_col = work["date"].dt.dayofweek.isin([5, 6]).astype(int)
+        hol_col = work["date"].dt.day_of_week.isin([5, 6]).astype(int)
     hol_non = float(work.loc[hol_col == 0, "units_sold"].mean()) if (hol_col == 0).any() else 0.0
     hol_yes = float(work.loc[hol_col == 1, "units_sold"].mean()) if (hol_col == 1).any() else 0.0
     holiday_impact = {
