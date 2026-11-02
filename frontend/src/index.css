@@ -25,6 +25,53 @@
 }
 
 @layer components {
+  /* ---- Interaction utilities (all ≤200ms; disabled under prefers-reduced-motion) ---- */
+  .hover-card {
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  }
+  .hover-card:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 4px 12px -4px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  }
+  .hover-card-lift:hover {
+    transform: translateY(-1px);
+  }
+  .stat-cell {
+    transition: background-color 150ms ease;
+  }
+  .stat-cell:hover {
+    background-color: #f8fafc;
+  }
+  .link-arrow svg {
+    transition: transform 150ms ease;
+  }
+  .link-arrow:hover svg,
+  .link-arrow:focus-visible svg {
+    transform: translateX(2px);
+  }
+  .press {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 120ms;
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .row-hover {
+    transition: background-color 120ms ease;
+  }
+  .row-hover:hover {
+    background-color: #f8fafc;
+  }
+  /* Bar lists: hovering one row softly de-emphasises the others */
+  .focus-list:hover > .focus-item {
+    opacity: 0.55;
+  }
+  .focus-list > .focus-item {
+    transition: opacity 150ms ease;
+  }
+  .focus-list:hover > .focus-item:hover {
+    opacity: 1;
+  }
   .num {
     font-variant-numeric: tabular-nums;
     font-feature-settings: 'tnum', 'cv11';
@@ -79,6 +126,20 @@ input[type='range']::-moz-range-thumb {
 }
 .recharts-text {
   font-variant-numeric: tabular-nums;
+}
+.recharts-bar-rectangle path,
+.recharts-scatter-symbol path {
+  transition: filter 150ms ease, opacity 150ms ease;
+}
+.recharts-bar-rectangle:hover path {
+  filter: brightness(1.12) saturate(1.1);
+}
+.recharts-scatter-symbol:hover path {
+  opacity: 1;
+  fill-opacity: 0.9;
+}
+.recharts-active-dot circle {
+  transition: r 120ms ease;
 }
 
 /* Scrollbars */
