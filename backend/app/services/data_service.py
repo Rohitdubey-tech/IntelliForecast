@@ -9,6 +9,7 @@ from typing import Any
 
 import pandas as pd
 from fpdf import FPDF
+from fpdf.enums import XPos, YPos
 
 from backend.app.core.config import settings
 from backend.app.inventory.optimizer import optimize_inventory
@@ -178,40 +179,42 @@ def generate_pdf_report(df: pd.DataFrame, model_perf: dict[str, Any] | None = No
     pdf.add_page()
 
     pdf.set_font("Helvetica", "B", 18)
-    pdf.cell(0, 12, "IntelliForecast - Demand & Inventory Executive Report", ln=True)
+    pdf.cell(0, 12, "IntelliForecast - Demand & Inventory Executive Report", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_font("Helvetica", "", 10)
-    pdf.cell(0, 8, f"Total Revenue: ${kpis['total_revenue']:,.2f}  |  Total Orders: {kpis['total_orders']:,}  |  SKUs: {kpis['total_products']}", ln=True)
-    pdf.cell(0, 8, f"Avg Daily Demand: {kpis['avg_daily_demand']:,} units  |  30-Day Forecast: {kpis['forecasted_demand_30d']:,.1f} units  |  Inventory Value: ${kpis['inventory_value']:,.2f}", ln=True)
+    pdf.cell(0, 8, f"Total Revenue: ${kpis['total_revenue']:,.2f}  |  Total Orders: {kpis['total_orders']:,}  |  SKUs: {kpis['total_products']}", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 8, f"Avg Daily Demand: {kpis['avg_daily_demand']:,} units  |  30-Day Forecast: {kpis['forecasted_demand_30d']:,.1f} units  |  Inventory Value: ${kpis['inventory_value']:,.2f}", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(4)
 
     if model_perf and model_perf.get("comparison"):
         pdf.set_font("Helvetica", "B", 13)
-        pdf.cell(0, 10, f"Model Performance Summary (Best: {model_perf.get('best_model_name', 'N/A')})", ln=True)
+        pdf.cell(0, 10, f"Model Performance Summary (Best: {model_perf.get('best_model_name', 'N/A')})", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         pdf.set_font("Helvetica", "", 9)
         for m in model_perf["comparison"]:
             pdf.cell(
                 0,
                 7,
                 f"- {m['model_name']}: MAE={m['mae']}, RMSE={m['rmse']}, MAPE={m['mape']}%, WAPE={m['wape']}%, R2={m['r2']}",
-                ln=True,
+                new_x=XPos.LMARGIN,
+                new_y=YPos.NEXT,
             )
         pdf.ln(4)
 
     pdf.set_font("Helvetica", "B", 13)
-    pdf.cell(0, 10, "Inventory Optimization & Risk Recommendations", ln=True)
+    pdf.cell(0, 10, "Inventory Optimization & Risk Recommendations", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_font("Helvetica", "", 9)
     for item in inv["items"]:
         pdf.cell(
             0,
             7,
             f"{item['product_id']} ({item['product_name']}): Stock={item['current_inventory']:,}, ROP={item['reorder_point']:,.0f}, EOQ={item['eoq']:,.0f}, Days={item['days_of_inventory']}, Risk={item['stockout_risk']} -> {item['action']}",
-            ln=True,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
         )
 
     if inv["alerts"]:
         pdf.ln(4)
         pdf.set_font("Helvetica", "B", 13)
-        pdf.cell(0, 10, "Active Stockout & Overstock Warnings", ln=True)
+        pdf.cell(0, 10, "Active Stockout & Overstock Warnings", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         pdf.set_font("Helvetica", "", 9)
         for al in inv["alerts"]:
             pdf.set_x(pdf.l_margin)
