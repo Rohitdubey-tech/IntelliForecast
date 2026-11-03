@@ -118,7 +118,7 @@ export function Segmented({ value, onChange, options, size = 'sm', ariaLabel }) 
             role="tab"
             aria-selected={active}
             onClick={() => onChange(o.value)}
-            className={`rounded-[5px] px-2.5 font-medium transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 ${
+            className={`press rounded-[5px] px-2.5 font-medium duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 ${
               size === 'sm' ? 'h-6 text-xs' : 'h-7 text-sm'
             } ${active ? 'bg-surface text-ink shadow-xs' : 'text-ink-secondary hover:text-ink'}`}
           >

@@ -27,7 +27,7 @@ const Button = forwardRef(function Button(
   return (
     <As
       ref={ref}
-      className={`inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-md font-medium transition-colors duration-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent/25 disabled:pointer-events-none disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`inline-flex shrink-0 select-none items-center whitespace-nowrap press rounded-md font-medium focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent/25 disabled:pointer-events-none disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       aria-busy={loading || undefined}
       {...props}
       {...rest}
