@@ -23,7 +23,7 @@ export function Delta({ value, format = (v) => `${Math.abs(v).toFixed(1)}%`, goo
 
 export function KpiCard({ label, value, unit, delta, comparison, footer, loading, title }) {
   return (
-    <div className="flex min-w-0 flex-col rounded-lg border border-line bg-surface px-4 py-3.5" title={title}>
+    <div className="hover-card flex min-w-0 flex-col rounded-lg border border-line bg-surface px-4 py-3.5" title={title}>
       <p className="truncate text-xs font-medium text-ink-secondary">{label}</p>
       {loading ? (
         <>

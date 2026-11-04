@@ -123,11 +123,11 @@ export function MenuItem({ icon: Icon, children, onClick, tone, active, trailing
       type="button"
       role="menuitem"
       onClick={onClick}
-      className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-subtle focus-visible:bg-subtle focus-visible:outline-none ${
+      className={`group/item flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors duration-100 hover:bg-subtle focus-visible:bg-subtle focus-visible:outline-none ${
         tone === 'danger' ? 'text-danger-ink' : 'text-ink'
       } ${active ? 'bg-subtle font-medium' : ''}`}
     >
-      {Icon && <Icon className="h-4 w-4 shrink-0 text-ink-secondary" aria-hidden="true" />}
+      {Icon && <Icon className="h-4 w-4 shrink-0 text-ink-secondary transition-colors group-hover/item:text-ink" aria-hidden="true" />}
       <span className="flex-1">{children}</span>
       {trailing}
     </button>
