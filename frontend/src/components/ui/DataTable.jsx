@@ -130,7 +130,7 @@ export default function DataTable({
                   <tr
                     key={key}
                     onClick={onRowClick ? () => onRowClick(r) : undefined}
-                    className={`border-b border-line-soft transition-colors last:border-0 ${onRowClick ? 'cursor-pointer' : ''} ${selected ? 'bg-accent-soft/70' : 'hover:bg-canvas'}`}
+                    className={`border-b border-line-soft transition-colors duration-100 last:border-0 ${onRowClick ? 'cursor-pointer' : ''} ${selected ? 'bg-accent-soft/70' : 'hover:bg-canvas'}`}
                   >
                     {columns.map((c) => (
                       <td
@@ -179,7 +179,7 @@ export function Pagination({ page, pages, total, pageSize, onPage, label = 'rows
           aria-label="Previous page"
           disabled={page === 0}
           onClick={() => onPage(page - 1)}
-          className="flex h-7 w-7 items-center justify-center rounded-md border border-line-strong bg-surface text-ink hover:bg-subtle disabled:opacity-40"
+          className="press flex h-7 w-7 items-center justify-center rounded-md border border-line-strong bg-surface text-ink hover:border-ink-muted hover:bg-subtle disabled:opacity-40"
         >
           <ChevronLeft className="h-3.5 w-3.5" />
         </button>
@@ -188,7 +188,7 @@ export function Pagination({ page, pages, total, pageSize, onPage, label = 'rows
           aria-label="Next page"
           disabled={page >= pages - 1}
           onClick={() => onPage(page + 1)}
-          className="flex h-7 w-7 items-center justify-center rounded-md border border-line-strong bg-surface text-ink hover:bg-subtle disabled:opacity-40"
+          className="press flex h-7 w-7 items-center justify-center rounded-md border border-line-strong bg-surface text-ink hover:border-ink-muted hover:bg-subtle disabled:opacity-40"
         >
           <ChevronRight className="h-3.5 w-3.5" />
         </button>
