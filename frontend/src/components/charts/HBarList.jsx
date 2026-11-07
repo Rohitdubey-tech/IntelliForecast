@@ -7,16 +7,16 @@ import React from 'react';
 export default function HBarList({ rows, max, color = '#2563EB', labelWidth = 'w-32 sm:w-40' }) {
   const top = max ?? Math.max(1, ...rows.map((r) => r.value || 0));
   return (
-    <ul className="space-y-2.5">
+    <ul className="focus-list -mx-2 space-y-0.5">
       {rows.map((r) => (
-        <li key={r.key} className="group flex items-center gap-3 text-xs" title={`${r.label}: ${r.display}`}>
+        <li key={r.key} className="focus-item group flex items-center gap-3 rounded-md px-2 py-1 text-xs hover:bg-canvas" title={`${r.label}: ${r.display}`}>
           <div className={`${labelWidth} min-w-0 shrink-0`}>
             <p className="truncate font-medium text-ink">{r.label}</p>
             {r.sub && <p className="truncate text-2xs text-ink-secondary">{r.sub}</p>}
           </div>
           <div className="relative h-2 flex-1 rounded-sm bg-canvas">
             <div
-              className="h-full rounded-r-[3px] transition-[width] duration-300 group-hover:opacity-80"
+              className="h-full rounded-r-[3px] transition-[width,filter] duration-300 group-hover:brightness-110"
               style={{ width: `${Math.max(1.5, ((r.value || 0) / top) * 100)}%`, background: r.color || color }}
             />
           </div>
@@ -37,17 +37,17 @@ export default function HBarList({ rows, max, color = '#2563EB', labelWidth = 'w
 export function DivergingBarList({ rows, posColor = '#2563EB', negColor = '#EB6834', labelWidth = 'w-36 sm:w-44' }) {
   const max = Math.max(1e-9, ...rows.map((r) => Math.abs(r.value || 0)));
   return (
-    <ul className="space-y-2">
+    <ul className="focus-list -mx-2 space-y-0.5">
       {rows.map((r) => {
         const pct = (Math.abs(r.value || 0) / max) * 50;
         const pos = (r.value || 0) >= 0;
         return (
-          <li key={r.key} className="group flex items-center gap-3 text-xs" title={r.title || `${r.label}: ${r.display}`}>
+          <li key={r.key} className="focus-item group flex items-center gap-3 rounded-md px-2 py-1 text-xs hover:bg-canvas" title={r.title || `${r.label}: ${r.display}`}>
             <span className={`${labelWidth} shrink-0 truncate font-medium text-ink`}>{r.label}</span>
             <div className="relative h-3.5 flex-1">
               <div className="absolute inset-y-[-3px] left-1/2 w-px bg-line-strong" aria-hidden="true" />
               <div
-                className="absolute top-1/2 h-2 -translate-y-1/2 transition-opacity group-hover:opacity-80"
+                className="absolute top-1/2 h-2 -translate-y-1/2 transition-[filter] duration-150 group-hover:brightness-110"
                 style={{
                   background: pos ? posColor : negColor,
                   width: `${Math.max(0.6, pct)}%`,
