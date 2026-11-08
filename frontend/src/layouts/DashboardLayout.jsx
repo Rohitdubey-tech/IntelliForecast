@@ -38,14 +38,22 @@ function SidebarNav({ collapsed, onNavigate }) {
                   title={collapsed ? label : undefined}
                   aria-label={collapsed ? label : undefined}
                   className={({ isActive }) =>
-                    `group flex h-8 items-center gap-2.5 rounded-md px-2 text-sm transition-colors duration-100 ${
+                    `group relative flex h-8 items-center gap-2.5 rounded-md px-2 text-sm transition-colors duration-150 ${
                       isActive ? 'bg-subtle font-medium text-ink' : 'text-ink-secondary hover:bg-subtle/70 hover:text-ink'
                     }`
                   }
                 >
                   {({ isActive }) => (
                     <>
-                      <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-ink' : 'text-ink-secondary group-hover:text-ink'}`} strokeWidth={1.9} aria-hidden="true" />
+                      <span
+                        className={`absolute -left-2.5 top-1.5 h-5 w-[3px] rounded-r-full bg-accent transition-all duration-200 ${isActive ? 'opacity-100' : 'scale-y-0 opacity-0'}`}
+                        aria-hidden="true"
+                      />
+                      <Icon
+                        className={`h-4 w-4 shrink-0 transition-[color,transform] duration-150 group-hover:scale-110 ${isActive ? 'text-ink' : 'text-ink-secondary group-hover:text-ink'}`}
+                        strokeWidth={1.9}
+                        aria-hidden="true"
+                      />
                       <span className={`truncate transition-opacity duration-150 ${collapsed ? 'opacity-0' : 'opacity-100'}`}>{label}</span>
                     </>
                   )}
@@ -69,7 +77,7 @@ function UserMenu({ user, onLogout, compact = false, collapsed = false }) {
       width="w-60"
       trigger={({ toggle, ...aria }) =>
         compact ? (
-          <button type="button" onClick={toggle} {...aria} aria-label="Account menu" className="flex items-center rounded-full p-0.5 hover:ring-2 hover:ring-line">
+          <button type="button" onClick={toggle} {...aria} aria-label="Account menu" className="flex items-center rounded-full p-0.5 ring-accent/0 transition-shadow duration-150 hover:ring-2 hover:ring-line">
             <Avatar initials={initials} />
           </button>
         ) : (
@@ -138,7 +146,7 @@ function DateRangeMenu() {
           type="button"
           onClick={toggle}
           {...aria}
-          className="flex h-8 items-center gap-2 rounded-md border border-line-strong bg-surface px-2.5 text-sm text-ink shadow-xs transition-colors hover:bg-subtle"
+          className="press flex h-8 items-center gap-2 rounded-md border border-line-strong bg-surface px-2.5 text-sm text-ink shadow-xs hover:border-ink-muted hover:bg-subtle"
         >
           <CalendarRange className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
           <span className="font-medium">{periodLabel}</span>
@@ -186,9 +194,9 @@ function NotificationsMenu() {
           onClick={toggle}
           {...aria}
           aria-label={`Notifications${count ? `, ${count} active` : ''}`}
-          className="relative flex h-8 w-8 items-center justify-center rounded-md text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+          className="press group relative flex h-8 w-8 items-center justify-center rounded-md text-ink-secondary hover:bg-subtle hover:text-ink"
         >
-          <Bell className="h-4 w-4" aria-hidden="true" />
+          <Bell className="h-4 w-4 origin-top transition-transform duration-200 group-hover:rotate-[8deg]" aria-hidden="true" />
           {count > 0 && (
             <span className="absolute right-1 top-1 flex h-3.5 min-w-[14px] items-center justify-center rounded-full bg-danger px-1 text-[9px] font-semibold leading-none text-white num">
               {count}
@@ -221,7 +229,7 @@ function NotificationsMenu() {
                         close();
                         navigate(`/inventory?sku=${encodeURIComponent(a.product_id)}`);
                       }}
-                      className="flex w-full gap-2.5 rounded-md px-2 py-2 text-left hover:bg-subtle"
+                      className="row-hover flex w-full gap-2.5 rounded-md px-2 py-2 text-left hover:!bg-subtle"
                     >
                       <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${tone}`} aria-hidden="true" />
                       <span className="min-w-0">
@@ -245,7 +253,7 @@ function NotificationsMenu() {
               close();
               navigate('/inventory');
             }}
-            className="flex w-full items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-accent hover:bg-accent-soft"
+            className="link-arrow flex w-full items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent-soft"
           >
             Open inventory analytics <ChevronRight className="h-3 w-3" />
           </button>
@@ -351,7 +359,9 @@ export default function DashboardLayout({ user, onLogout }) {
         </header>
 
         <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
-          <Outlet />
+          <div key={location.pathname} className="animate-page-in">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>
