@@ -111,7 +111,7 @@ function KpiRow({ dash, sparkData, loading }) {
               <p className="mt-1.5 truncate text-2xs text-ink-secondary">{p.forecast_accuracy_meta.model_name} · 100 − WAPE</p>
             </div>
           ) : (
-            <Link to="/models" className="text-xs font-medium text-accent hover:text-accent-hover">
+            <Link to="/models" className="text-xs font-medium text-accent transition-colors hover:text-accent-hover hover:underline">
               Train models →
             </Link>
           )
@@ -427,7 +427,7 @@ function ErrorDistribution({ evaluation, loading, error }) {
             : 'Residuals of the production model on the hold-out test set'
         }
         actions={
-          <Button as={Link} to="/models" size="sm" variant="ghost" iconRight={ArrowRight}>
+          <Button as={Link} to="/models" size="sm" variant="ghost" iconRight={ArrowRight} className="link-arrow">
             Details
           </Button>
         }
@@ -568,7 +568,7 @@ function AlertsPanel({ inv, loading }) {
             {alerts.slice(0, 5).map((a) => {
               const over = a.type === 'OVERSTOCK_RISK';
               return (
-                <li key={a.id} className="flex items-start justify-between gap-3 px-4 py-2.5">
+                <li key={a.id} className="row-hover flex items-start justify-between gap-3 px-4 py-2.5">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <StatusDot tone={over ? 'accent' : a.severity === 'HIGH' ? 'danger' : 'warning'}>
@@ -589,7 +589,7 @@ function AlertsPanel({ inv, loading }) {
         )}
       </div>
       <div className="border-t border-line px-4 py-2.5">
-        <Link to="/inventory" className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:text-accent-hover">
+        <Link to="/inventory" className="link-arrow inline-flex items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-accent-hover">
           View all inventory <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
