@@ -7,3 +7,6 @@ IntelliForecast computes replenishment policies per SKU.
 
 ## Reorder Point (ROP)
 `ROP = (avg_daily_demand * lead_time_days) + safety_stock`
+
+## Economic Order Quantity (EOQ)
+`EOQ = sqrt((2 * annual_demand * ordering_cost) / holding_cost_per_unit)`
