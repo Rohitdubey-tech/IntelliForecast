@@ -136,7 +136,7 @@ function SummaryStrip({ result, modelLabel }) {
   return (
     <Card className="grid grid-cols-2 divide-line sm:grid-cols-3 lg:grid-cols-5 lg:divide-x">
       {items.map((it) => (
-        <div key={it.label} className="min-w-0 px-4 py-3">
+        <div key={it.label} className="stat-cell min-w-0 px-4 py-3">
           <p className="truncate text-xs text-ink-secondary">{it.label}</p>
           <p className={`mt-0.5 truncate font-semibold text-ink num ${it.small ? 'text-sm leading-7' : 'text-xl'}`}>{it.value}</p>
           <div className="truncate text-xs text-ink-secondary">{it.sub}</div>
