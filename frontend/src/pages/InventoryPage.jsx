@@ -182,7 +182,7 @@ function AlertsCard({ alerts, productName }) {
           {alerts.map((a) => {
             const over = a.type === 'OVERSTOCK_RISK';
             return (
-              <li key={a.id} className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <li key={a.id} className="row-hover flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusDot tone={over ? 'accent' : a.severity === 'HIGH' ? 'danger' : 'warning'}>
