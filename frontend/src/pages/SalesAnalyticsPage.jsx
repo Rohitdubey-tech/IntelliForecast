@@ -206,7 +206,7 @@ function CorrelationCard({ eda, loading }) {
                         <td
                           key={j}
                           title={undefinedR ? `${CORR_LABEL[m.columns[i]]} or ${CORR_LABEL[m.columns[j]]} is constant in this range` : `${CORR_LABEL[m.columns[i]]} × ${CORR_LABEL[m.columns[j]]}: r = ${v.toFixed(3)}`}
-                          className={`h-7 min-w-[34px] rounded-sm text-center num ${undefinedR ? 'text-ink-muted' : Math.abs(v) > 0.55 ? 'text-white' : 'text-ink'}`}
+                          className={`h-7 min-w-[34px] cursor-default rounded-sm text-center transition-shadow duration-100 hover:ring-2 hover:ring-ink/25 num ${undefinedR ? 'text-ink-muted' : Math.abs(v) > 0.55 ? 'text-white' : 'text-ink'}`}
                           style={{ background: undefinedR ? '#F8FAFC' : corrColor(v) }}
                         >
                           {undefinedR ? '—' : v.toFixed(2)}
