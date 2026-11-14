@@ -111,7 +111,7 @@ function MetricTiles({ model, baseline }) {
         const rel = v != null && b ? ((v - b) / Math.abs(b)) * 100 : null;
         const better = rel == null ? null : t.lowerBetter ? rel < 0 : rel > 0;
         return (
-          <div key={t.k} className="min-w-0 px-4 py-3">
+          <div key={t.k} className="stat-cell min-w-0 px-4 py-3">
             <p className="truncate text-xs text-ink-secondary">
               {t.label}
               {t.hint && <span className="text-ink-muted"> · {t.hint}</span>}
