@@ -208,7 +208,7 @@ export default function ScenarioPlanningPage() {
                     key={pr.label}
                     type="button"
                     onClick={() => set(pr.patch)}
-                    className="h-7 rounded-md border border-line-strong bg-surface px-2 text-xs text-ink transition-colors hover:bg-subtle"
+                    className="press h-7 rounded-md border border-line-strong bg-surface px-2 text-xs text-ink hover:border-accent-line hover:bg-accent-soft hover:text-accent"
                   >
                     {pr.label}
                   </button>
@@ -255,7 +255,7 @@ export default function ScenarioPlanningPage() {
                   ['Suggested reorder', `${fmtCompact(s.recommended_reorder_qty)}`, 'units incl. 14 days cover', null],
                   ['Potential lost sales', fmtCurrency(s.potential_lost_sales, { compact: true }), s.potential_lost_units > 0 ? `${fmtNumber(s.potential_lost_units)} units short` : 'Demand covered by stock', s.potential_lost_units === 0],
                 ].map(([label, value, sub, good]) => (
-                  <div key={label} className="min-w-0 px-4 py-3">
+                  <div key={label} className="stat-cell min-w-0 px-4 py-3">
                     <p className="truncate text-xs text-ink-secondary">{label}</p>
                     <p className="mt-0.5 text-xl font-semibold text-ink num">{value}</p>
                     <p className={`truncate text-xs num ${good == null ? 'text-ink-secondary' : good ? 'text-success-ink' : 'text-danger-ink'}`}>
