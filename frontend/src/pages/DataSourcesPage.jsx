@@ -37,7 +37,7 @@ function QualityStrip({ s }) {
   return (
     <Card className="grid grid-cols-2 divide-line sm:grid-cols-3 xl:grid-cols-6 xl:divide-x">
       {items.map(([label, value, sub]) => (
-        <div key={label} className="min-w-0 px-4 py-3">
+        <div key={label} className="stat-cell min-w-0 px-4 py-3">
           <p className="truncate text-xs text-ink-secondary">{label}</p>
           <p className="mt-0.5 truncate text-lg font-semibold text-ink num">{value}</p>
           <p className="truncate text-xs text-ink-secondary">{sub}</p>
@@ -302,7 +302,7 @@ export default function DataSourcesPage() {
                   </thead>
                   <tbody>
                     {pv.rows.map((r, i) => (
-                      <tr key={offset + i} className="border-b border-line-soft hover:bg-canvas">
+                      <tr key={offset + i} className="row-hover border-b border-line-soft">
                         {pv.columns.map((c) => (
                           <td key={c} className={`whitespace-nowrap px-3 py-1.5 text-xs first:pl-4 ${typeof r[c] === 'number' ? 'text-right text-ink num' : 'text-ink-secondary'}`}>
                             {String(r[c])}
