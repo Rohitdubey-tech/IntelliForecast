@@ -9,9 +9,9 @@ import { Badge, Button, Card, CardHeader, DataTable, EmptyState, ErrorState, Pag
 
 function ReportRow({ icon: Icon, title, description, format, contents, controls, onDownload, loading }) {
   return (
-    <li className="flex flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:gap-6">
+    <li className="row-hover group flex flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:gap-6">
       <div className="flex min-w-0 flex-1 items-start gap-3">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-canvas text-ink-secondary">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-canvas text-ink-secondary transition-colors duration-150 group-hover:border-accent-line group-hover:bg-accent-soft group-hover:text-accent">
           <Icon className="h-4 w-4" aria-hidden="true" />
         </span>
         <div className="min-w-0">
