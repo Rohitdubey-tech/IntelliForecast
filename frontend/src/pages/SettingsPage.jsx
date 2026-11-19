@@ -97,7 +97,7 @@ export default function SettingsPage({ user }) {
             ))}
           </dl>
           <div className="border-t border-line px-4 py-2.5">
-            <Link to="/data" className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:text-accent-hover">
+            <Link to="/data" className="link-arrow inline-flex items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-accent-hover">
               Manage data sources <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
