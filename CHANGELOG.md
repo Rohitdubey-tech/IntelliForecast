@@ -1,3 +1,7 @@
 # Changelog
 
 All notable changes to IntelliForecast are documented in this file.
+
+## [1.0.0] - 2026-11-28
+### Added
+- End-to-end Rossmann retail dataset ingestion adapter.
