@@ -7,3 +7,4 @@ All notable changes to IntelliForecast are documented in this file.
 - End-to-end Rossmann retail dataset ingestion adapter.
 - Automated EDA module with seasonality, promo, and correlation analytics.
 - Leak-free lag and shifted rolling feature engineering pipeline.
+- Multi-model training (Linear, RF, XGBoost, LightGBM, ARIMA, Naive).
