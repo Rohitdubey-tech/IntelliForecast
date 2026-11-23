@@ -57,3 +57,4 @@ def test_automated_eda_returns_expected_sections():
     assert "daily_demand" in eda
     assert "promotion_impact" in eda
     assert "correlation_matrix" in eda
+
