@@ -9,3 +9,4 @@ All notable changes to IntelliForecast are documented in this file.
 - Leak-free lag and shifted rolling feature engineering pipeline.
 - Multi-model training (Linear, RF, XGBoost, LightGBM, ARIMA, Naive).
 - Chronological 70/15/15 split and walk-forward cross-validation.
+- MLflow experiment tracking and Joblib model version registry.
