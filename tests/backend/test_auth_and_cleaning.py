@@ -36,3 +36,4 @@ def test_data_clean_endpoint():
         )
         assert res.status_code == 200
         assert "report" in res.json()
+
