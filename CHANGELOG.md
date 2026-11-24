@@ -11,3 +11,4 @@ All notable changes to IntelliForecast are documented in this file.
 - Chronological 70/15/15 split and walk-forward cross-validation.
 - MLflow experiment tracking and Joblib model version registry.
 - Recursive 7-90 day demand forecasting with 95% confidence intervals.
+- Inventory optimization engine (EOQ, Safety Stock, ROP, Risk Alerts).
