@@ -13,3 +13,4 @@ All notable changes to IntelliForecast are documented in this file.
 - Recursive 7-90 day demand forecasting with 95% confidence intervals.
 - Inventory optimization engine (EOQ, Safety Stock, ROP, Risk Alerts).
 - What-If scenario simulator for demand, price, promo, and lead-time shocks.
+- SHAP global and product-level explainable AI endpoints.
