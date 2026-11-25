@@ -13,3 +13,4 @@
 - **MAE** & **RMSE**: Scale-dependent accuracy metrics.
 - **MAPE** (computed over non-zero demand days) & **WAPE** (`sum(|y - y_hat|) / sum(|y|) * 100`), ideal for intermittent/zero retail demand.
 - **R²**: Explained variance on out-of-sample test data.
+

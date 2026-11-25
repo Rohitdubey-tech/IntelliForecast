@@ -11,3 +11,4 @@ IntelliForecast separates offline/on-demand ML training, real-time REST inferenc
    - `forecasting/`: Recursive multi-step forecasting (7–90 days) with expanding 95% confidence bands.
    - `explainability/`: SHAP `TreeExplainer` and `LinearExplainer` for global & product-level feature attribution.
 4. **Persistence Layer**: PostgreSQL 16 (production / Docker Compose) with automatic SQLite fallback for zero-config local development.
+
