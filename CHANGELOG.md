@@ -14,3 +14,4 @@ All notable changes to IntelliForecast are documented in this file.
 - Inventory optimization engine (EOQ, Safety Stock, ROP, Risk Alerts).
 - What-If scenario simulator for demand, price, promo, and lead-time shocks.
 - SHAP global and product-level explainable AI endpoints.
+- FPDF2 executive PDF and CSV report export endpoints.
