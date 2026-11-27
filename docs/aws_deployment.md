@@ -8,3 +8,4 @@
    Set `DATABASE_URL=postgresql+psycopg2://<user>:<pass>@<rds-endpoint>:5432/intelliforecast` in ECS task secrets (AWS Secrets Manager).
 4. **Artifact & MLflow Storage (Amazon EFS / S3)**:
    Mount an EFS volume to `/app/data` for persistent `joblib` model bundles and configure `MLFLOW_TRACKING_URI` to a managed MLflow tracking server backed by RDS + S3.
+

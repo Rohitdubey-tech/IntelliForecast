@@ -20,3 +20,4 @@ Interactive OpenAPI / Swagger documentation is served at `/docs`.
 | `POST` | `/api/scenarios/simulate` | Run What-If demand/price/promo/lead-time simulation |
 | `GET` | `/api/explainability/{product_id}` | Global & product-level SHAP feature explanations |
 | `GET` | `/api/reports/export` | Export Executive PDF or Inventory CSV report |
+
