@@ -17,3 +17,4 @@ All notable changes to IntelliForecast are documented in this file.
 - FPDF2 executive PDF and CSV report export endpoints.
 - 10-page dark-navy React SaaS dashboard with Recharts visualizations.
 - Docker Compose stack with PostgreSQL 16, FastAPI, and Nginx.
+- GitHub Actions CI pipeline and 16 pytest + Vitest automated tests.
