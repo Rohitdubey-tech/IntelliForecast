@@ -214,7 +214,8 @@ def generate_pdf_report(df: pd.DataFrame, model_perf: dict[str, Any] | None = No
         pdf.cell(0, 10, "Active Stockout & Overstock Warnings", ln=True)
         pdf.set_font("Helvetica", "", 9)
         for al in inv["alerts"]:
-            pdf.multi_cell(0, 6, f"[{al['severity']}] {al['message']}")
+            pdf.set_x(pdf.l_margin)
+            pdf.multi_cell(pdf.epw, 6, f"[{al['severity']}] {al['message']}")
 
     buf = BytesIO()
     pdf_bytes = pdf.output()
