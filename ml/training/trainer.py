@@ -140,7 +140,7 @@ def train_and_compare_models(
     if mlflow_uri:
         mlflow.set_tracking_uri(mlflow_uri)
     else:
-        mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "./mlruns"))
+        mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
     mlflow.set_experiment(experiment_name)
 
     results: list[dict[str, Any]] = []
