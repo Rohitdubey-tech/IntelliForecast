@@ -18,3 +18,4 @@ All notable changes to IntelliForecast are documented in this file.
 - 10-page dark-navy React SaaS dashboard with Recharts visualizations.
 - Docker Compose stack with PostgreSQL 16, FastAPI, and Nginx.
 - GitHub Actions CI pipeline and 16 pytest + Vitest automated tests.
+- Verified end-to-end Rossmann dataset ingestion and schema validation.
