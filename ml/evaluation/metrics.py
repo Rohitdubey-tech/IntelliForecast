@@ -38,3 +38,4 @@ def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
         "wape": round(wape, 2),
         "r2": round(r2, 4),
     }
+

@@ -28,6 +28,7 @@ from backend.app.schemas.api_schemas import (
     SignupRequest,
     TrainModelsRequest,
 )
+from backend.app.services.analytics_service import build_period_comparison, compute_model_evaluation
 from backend.app.services.data_service import (
     build_executive_dashboard,
     generate_pdf_report,
@@ -108,10 +109,11 @@ def me(user: User | None = Depends(get_current_user)) -> dict[str, Any]:
 
 # ---------------- Executive Dashboard ---------------- #
 @router.get("/dashboard/summary")
-def dashboard_summary() -> dict[str, Any]:
+def dashboard_summary(period_days: int = Query(default=30, ge=7, le=365)) -> dict[str, Any]:
     df = load_active_df()
     data = build_executive_dashboard(df)
     data["filters"] = get_filter_options(df)
+    data["period"] = build_period_comparison(df, period_days=period_days, models_dir=settings.MODELS_DIR)
     return data
 
 
@@ -190,9 +192,19 @@ def clean_active_dataset(payload: CleanDataRequest) -> dict[str, Any]:
 
 # ---------------- Exploratory Data Analysis ---------------- #
 @router.get("/eda")
-def get_eda() -> dict[str, Any]:
+def get_eda(days: int | None = Query(default=None, ge=7, le=3650)) -> dict[str, Any]:
     df = load_active_df()
-    return run_eda(df)
+    if days:
+        dates = pd.to_datetime(df["date"])
+        df = df[dates > dates.max() - pd.Timedelta(days=days)]
+    result = run_eda(df)
+    dates = pd.to_datetime(df["date"])
+    result["window"] = {
+        "days": days,
+        "start": dates.min().strftime("%Y-%m-%d"),
+        "end": dates.max().strftime("%Y-%m-%d"),
+    }
+    return result
 
 
 # ---------------- ML Models & Training ---------------- #
@@ -257,6 +269,18 @@ def get_model_performance() -> dict[str, Any]:
         "comparison": bundle["comparison"],
         "split_info": bundle.get("split_info", {}),
     }
+
+
+@router.get("/models/evaluation")
+def get_model_evaluation(model_key: str | None = None) -> dict[str, Any]:
+    """Actual vs. predicted and residual analysis for a persisted model on the test split."""
+    df = load_active_df()
+    active = Path(settings.ACTIVE_DATA_PATH)
+    cache_key = active.stat().st_mtime if active.exists() else None
+    try:
+        return compute_model_evaluation(df, settings.MODELS_DIR, model_key=model_key, cache_key=cache_key)
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 
 # ---------------- Demand Forecasting ---------------- #
@@ -407,3 +431,4 @@ def export_report(format: str = Query(default="pdf", pattern="^(pdf|csv)$")) -> 
         media_type="application/pdf",
         headers={"Content-Disposition": "attachment; filename=intelliforecast_executive_report.pdf"},
     )
+

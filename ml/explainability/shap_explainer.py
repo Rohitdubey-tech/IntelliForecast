@@ -155,3 +155,4 @@ def compute_shap_explanations(
         "historical_pattern_impact_units": lag_shap_sum,
         "narrative": narrative,
     }
+

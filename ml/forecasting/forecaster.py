@@ -195,3 +195,4 @@ def generate_forecast(
             for _, r in monthly_fc.iterrows()
         ],
     }
+

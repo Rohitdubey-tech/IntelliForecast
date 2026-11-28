@@ -166,3 +166,4 @@ def build_single_step_feature_row(
         "product_code": int(product_code),
         "category_code": int(category_code),
     }
+

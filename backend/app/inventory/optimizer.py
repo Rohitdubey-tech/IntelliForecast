@@ -69,6 +69,14 @@ def optimize_inventory(
 
         days_remaining = (current_inv / avg_daily) if avg_daily > 0 else 999.0
 
+        # P(lead-time demand > on-hand stock) under a normal approximation of daily demand
+        lt_sigma = std_daily * math.sqrt(max(1, lead_time_days))
+        if lt_sigma > 0:
+            z_cover = (current_inv - lead_time_demand) / lt_sigma
+            stockout_prob = 0.5 * math.erfc(z_cover / math.sqrt(2.0))
+        else:
+            stockout_prob = 1.0 if current_inv < lead_time_demand else 0.0
+
         # Risk classification
         if current_inv <= reorder_point or days_remaining <= lead_time_days:
             stockout_risk = "HIGH"
@@ -113,6 +121,7 @@ def optimize_inventory(
             "eoq": round(eoq, 1),
             "recommended_reorder_qty": round(rec_reorder, 0),
             "days_of_inventory": round(min(days_remaining, 999.0), 1),
+            "stockout_probability_pct": round(stockout_prob * 100.0, 2),
             "stockout_risk": stockout_risk,
             "overstock_risk": overstock_risk,
             "action": action,
@@ -219,7 +228,10 @@ def simulate_what_if_scenario(
     base_safety_stock = 1.645 * base_std_daily * math.sqrt(base_lead_time_days)
     base_rop = base_avg_daily * base_lead_time_days + base_safety_stock
     base_lost_units = max(0.0, base_horizon_demand - current_inv)
-    base_stockout_prob = min(99.0, max(1.0, round((1.0 - min(current_inv / max(base_rop, 1.0), 1.5) / 1.5) * 100.0, 1)))
+    # Same lead-time stock-out model as the simulated scenario, so an unchanged scenario matches baseline.
+    base_lt_std = max(base_std_daily * math.sqrt(base_lead_time_days), 1.0)
+    base_z_cover = (current_inv - base_avg_daily * base_lead_time_days) / base_lt_std
+    base_stockout_prob = round(float(100.0 / (1.0 + math.exp(1.7 * base_z_cover))), 1)
 
     # Simulated calculations
     sim_price = base_price * (1.0 + price_change_pct / 100.0)
@@ -290,3 +302,4 @@ def simulate_what_if_scenario(
             for d in range(1, min(horizon_days, 30) + 1)
         ],
     }
+

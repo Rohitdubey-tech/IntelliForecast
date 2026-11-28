@@ -1,158 +1,136 @@
 import React, { useState } from 'react';
-import { Activity, ArrowRight, Lock, Mail, User } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { authAPI } from '../services/api';
+import { errorMessage } from '../lib/useApi';
+import { Button, InlineAlert, Input } from '../components/ui';
+import { LogoMark } from '../components/layout/Logo';
+
+const DEMO = { email: 'demo@intelliforecast.ai', password: 'Demo@1234' };
 
 export default function LoginPage({ onLoginSuccess }) {
   const [isSignup, setIsSignup] = useState(false);
-  const [email, setEmail] = useState('demo@intelliforecast.ai');
-  const [password, setPassword] = useState('Demo@1234');
+  const [email, setEmail] = useState(DEMO.email);
+  const [password, setPassword] = useState(DEMO.password);
   const [fullName, setFullName] = useState('');
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(null);
+
+  const finish = (res) => {
+    localStorage.setItem('if_token', res.data.access_token);
+    onLoginSuccess(res.data.user);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    setLoading(true);
+    setLoading('form');
     try {
-      const res = isSignup
-        ? await authAPI.signup({ email, full_name: fullName, password })
-        : await authAPI.login({ email, password });
-      localStorage.setItem('if_token', res.data.access_token);
-      onLoginSuccess(res.data.user);
+      finish(isSignup ? await authAPI.signup({ email, full_name: fullName, password }) : await authAPI.login({ email, password }));
     } catch (err) {
-      setError(err.response?.data?.detail || 'Authentication failed. Please check credentials.');
-    } finally {
-      setLoading(false);
+      setError(errorMessage(err, 'Authentication failed. Check your email and password.'));
+      setLoading(null);
     }
   };
 
   const handleDemoLogin = async () => {
     setError('');
-    setLoading(true);
+    setLoading('demo');
     try {
-      const res = await authAPI.login({
-        email: 'demo@intelliforecast.ai',
-        password: 'Demo@1234',
-      });
-      localStorage.setItem('if_token', res.data.access_token);
-      onLoginSuccess(res.data.user);
+      finish(await authAPI.login(DEMO));
     } catch (err) {
-      setError(err.response?.data?.detail || 'Demo login failed. Is the backend running?');
-    } finally {
-      setLoading(false);
+      setError(errorMessage(err, 'Demo sign-in failed. Is the backend running?'));
+      setLoading(null);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#060b16] flex items-center justify-center p-4 relative overflow-hidden">
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="w-full max-w-md bg-[#0b1120] border border-slate-800 rounded-3xl p-8 shadow-2xl relative z-10">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
-            <Activity className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-white">IntelliForecast</h1>
-            <p className="text-xs text-slate-400">Demand Forecasting & Inventory Optimization</p>
-          </div>
+    <div className="flex min-h-screen bg-canvas">
+      <div className="flex flex-1 flex-col justify-between px-6 py-8 sm:px-10">
+        <div className="flex items-center gap-2.5">
+          <LogoMark />
+          <h1 className="text-sm font-semibold tracking-[-0.01em] text-ink">IntelliForecast</h1>
         </div>
 
-        <h2 className="text-lg font-semibold text-white mb-1">
-          {isSignup ? 'Create your analyst account' : 'Welcome back'}
-        </h2>
-        <p className="text-xs text-slate-400 mb-6">
-          {isSignup
-            ? 'Start forecasting demand and optimizing supply chain inventory.'
-            : 'Sign in to access your ML forecasting & inventory workspace.'}
-        </p>
+        <div className="mx-auto w-full max-w-[360px] py-10">
+          <h2 className="text-2xl font-semibold tracking-[-0.01em] text-ink">{isSignup ? 'Create your analyst account' : 'Sign in'}</h2>
+          <p className="mt-1.5 text-sm text-ink-secondary">
+            {isSignup ? 'Set up access to forecasting, inventory and scenario tools.' : 'Use your work email to access the planning workspace.'}
+          </p>
 
-        {error && (
-          <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {isSignup && (
-            <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">Full Name</label>
-              <div className="relative">
-                <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-                <input
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Alex Rivera"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
-                />
-              </div>
-            </div>
+          {error && (
+            <InlineAlert tone="danger" className="mt-5">
+              {error}
+            </InlineAlert>
           )}
 
-          <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
-              />
-            </div>
-          </div>
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            {isSignup && (
+              <Input label="Full name" required value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Alex Rivera" autoComplete="name" className="h-9" />
+            )}
+            <Input label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" className="h-9" />
+            <Input
+              label="Password"
+              type="password"
+              required
+              minLength={isSignup ? 6 : undefined}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete={isSignup ? 'new-password' : 'current-password'}
+              className="h-9"
+              hint={isSignup ? 'At least 6 characters.' : undefined}
+            />
+            <Button type="submit" variant="primary" size="lg" className="w-full justify-center" loading={loading === 'form'} disabled={!!loading} iconRight={ArrowRight}>
+              {isSignup ? 'Create account' : 'Sign In'}
+            </Button>
+          </form>
 
-          <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
-              />
-            </div>
-          </div>
+          {!isSignup && (
+            <>
+              <div className="my-5 flex items-center gap-3 text-2xs uppercase tracking-[0.06em] text-ink-muted">
+                <span className="h-px flex-1 bg-line" />
+                or
+                <span className="h-px flex-1 bg-line" />
+              </div>
+              <Button size="lg" className="w-full justify-center" onClick={handleDemoLogin} loading={loading === 'demo'} disabled={!!loading}>
+                1-Click Demo Login
+              </Button>
+              <p className="mt-2 text-center text-xs text-ink-secondary">Signs in as {DEMO.email}</p>
+            </>
+          )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-50"
-          >
-            <span>{loading ? 'Authenticating...' : isSignup ? 'Create Account' : 'Sign In'}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </form>
-
-        <button
-          type="button"
-          onClick={handleDemoLogin}
-          disabled={loading}
-          className="mt-3 w-full py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-xs transition-colors"
-        >
-          1-Click Demo Login (demo@intelliforecast.ai)
-        </button>
-
-        <div className="mt-6 text-center">
-          <button
-            type="button"
-            onClick={() => {
-              setIsSignup(!isSignup);
-              setError('');
-            }}
-            className="text-xs text-indigo-400 hover:text-indigo-300"
-          >
-            {isSignup ? 'Already have an account? Sign In' : "Don't have an account? Sign Up"}
-          </button>
+          <p className="mt-8 text-center text-sm text-ink-secondary">
+            <button
+              type="button"
+              onClick={() => {
+                setIsSignup(!isSignup);
+                setError('');
+              }}
+              className="font-medium text-accent hover:text-accent-hover"
+            >
+              {isSignup ? 'Already have an account? Sign In' : "Don't have an account? Sign Up"}
+            </button>
+          </p>
         </div>
+
+        <p className="text-xs text-ink-muted">Forecasts are generated from the active dataset and the latest trained model.</p>
       </div>
+
+      <aside className="hidden w-[44%] max-w-[640px] flex-col justify-center border-l border-line bg-surface px-12 lg:flex" aria-hidden="true">
+        <p className="text-2xs font-medium uppercase tracking-[0.08em] text-ink-secondary">What’s inside</p>
+        <dl className="mt-6 space-y-6">
+          {[
+            ['Demand forecasting', 'Daily, weekly and monthly forecasts per SKU, store and category, with 95% prediction intervals.'],
+            ['Inventory policy', 'Safety stock, reorder points and EOQ computed from demand variability and your service level.'],
+            ['Model evaluation', 'Five model families benchmarked on a chronological hold-out with walk-forward validation.'],
+            ['Scenario planning', 'Stress-test price, promotion, seasonality and supplier delays before committing to orders.'],
+          ].map(([t, d]) => (
+            <div key={t} className="border-l-2 border-line pl-4">
+              <dt className="text-sm font-medium text-ink">{t}</dt>
+              <dd className="mt-1 text-sm text-ink-secondary">{d}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
     </div>
   );
 }

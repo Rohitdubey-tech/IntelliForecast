@@ -18,3 +18,4 @@ describe('LoginPage', () => {
     expect(screen.getByPlaceholderText('Alex Rivera')).toBeInTheDocument();
   });
 });
+

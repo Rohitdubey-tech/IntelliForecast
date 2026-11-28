@@ -167,3 +167,4 @@ def run_eda(df: pd.DataFrame) -> dict[str, Any]:
         "holiday_impact": holiday_impact,
         "correlation_matrix": correlation_matrix,
     }
+

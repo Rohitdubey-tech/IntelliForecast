@@ -61,3 +61,4 @@ def test_generate_forecast_horizon():
     for row in fc["daily_forecast"]:
         assert row["predicted_units"] >= 0
         assert row["lower_bound"] <= row["predicted_units"] <= row["upper_bound"]
+

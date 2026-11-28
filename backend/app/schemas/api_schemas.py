@@ -52,3 +52,4 @@ class ScenarioSimulateRequest(BaseModel):
     seasonal_multiplier: float = Field(default=1.0, ge=0.5, le=2.5)
     horizon_days: int = Field(default=30, ge=7, le=90)
     base_lead_time_days: int = Field(default=7, ge=1, le=60)
+

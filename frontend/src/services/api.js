@@ -22,7 +22,7 @@ export const authAPI = {
 };
 
 export const dashboardAPI = {
-  getSummary: () => api.get('/api/dashboard/summary'),
+  getSummary: (periodDays = 30) => api.get('/api/dashboard/summary', { params: { period_days: periodDays } }),
 };
 
 export const dataAPI = {
@@ -36,24 +36,27 @@ export const dataAPI = {
   getSummary: () => api.get('/api/data/summary'),
   getPreview: (limit = 50, offset = 0) => api.get(`/api/data/preview?limit=${limit}&offset=${offset}`),
   clean: (payload) => api.post('/api/data/clean', payload),
+  samplePath: '/api/data/sample',
   sampleUrl: `${API_BASE}/api/data/sample`,
 };
 
 export const edaAPI = {
-  getInsights: () => api.get('/api/eda'),
+  getInsights: (days) => api.get('/api/eda', { params: days ? { days } : {} }),
 };
 
 export const modelsAPI = {
   train: (tune = true) => api.post('/api/models/train', { tune_hyperparams: tune }),
   list: () => api.get('/api/models'),
   performance: () => api.get('/api/models/performance'),
+  evaluation: (modelKey) => api.get('/api/models/evaluation', { params: modelKey ? { model_key: modelKey } : {} }),
 };
 
 export const forecastAPI = {
   generate: (payload) => api.post('/api/forecast', payload),
   history: () => api.get('/api/forecast/history'),
-  exportUrl: ({ product_id = 'ALL', store_id = 'ALL', category = 'ALL', horizon_days = 30 }) =>
-    `${API_BASE}/api/forecast/export?product_id=${encodeURIComponent(product_id)}&store_id=${encodeURIComponent(store_id)}&category=${encodeURIComponent(category)}&horizon_days=${horizon_days}`,
+  exportPath: ({ product_id = 'ALL', store_id = 'ALL', category = 'ALL', horizon_days = 30 }) =>
+    `/api/forecast/export?product_id=${encodeURIComponent(product_id)}&store_id=${encodeURIComponent(store_id)}&category=${encodeURIComponent(category)}&horizon_days=${horizon_days}`,
+  exportUrl: (params) => `${API_BASE}${forecastAPI.exportPath(params)}`,
 };
 
 export const inventoryAPI = {
@@ -70,6 +73,7 @@ export const explainabilityAPI = {
 };
 
 export const reportsAPI = {
+  exportPath: (format = 'pdf') => `/api/reports/export?format=${format}`,
   exportUrl: (format = 'pdf') => `${API_BASE}/api/reports/export?format=${format}`,
 };
 

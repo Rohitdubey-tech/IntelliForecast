@@ -151,3 +151,4 @@ def generate_sample_from_rossmann(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     std_df.to_csv(output_path, index=False)
     return output_path
+

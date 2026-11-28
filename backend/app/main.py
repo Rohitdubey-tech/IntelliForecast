@@ -69,3 +69,4 @@ app.include_router(router)
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "healthy", "service": settings.APP_NAME}
+

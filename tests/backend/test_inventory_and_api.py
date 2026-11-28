@@ -66,3 +66,58 @@ def test_api_endpoints_end_to_end():
 
         csv_resp = client.get("/api/reports/export?format=csv")
         assert csv_resp.status_code == 200
+
+
+
+def test_stockout_probability_reflects_cover():
+    dates = pd.date_range("2024-01-01", periods=60, freq="D")
+    base = {
+        "date": dates.strftime("%Y-%m-%d"),
+        "product_name": "Item",
+        "category": "Cat",
+        "store_id": "STR-001",
+        "units_sold": [100 + (i % 7) * 10 for i in range(60)],
+        "unit_price": 5.0,
+        "promotional_flag": 0,
+    }
+    lean = pd.DataFrame({**base, "product_id": "SKU-LEAN", "inventory_level": 300})
+    deep = pd.DataFrame({**base, "product_id": "SKU-DEEP", "inventory_level": 5000})
+    items = {i["product_id"]: i for i in optimize_inventory(pd.concat([lean, deep]), lead_time_days=7)["items"]}
+    assert 0.0 <= items["SKU-DEEP"]["stockout_probability_pct"] < 1.0
+    assert items["SKU-LEAN"]["stockout_probability_pct"] > 99.0
+
+
+def test_unchanged_scenario_matches_baseline():
+    df = pd.read_csv("data/sample_retail_sales.csv")
+    sim = simulate_what_if_scenario(df)
+    assert sim["simulated"]["stockout_probability_pct"] == sim["baseline"]["stockout_probability_pct"]
+    assert sim["simulated"]["reorder_point"] == sim["baseline"]["reorder_point"]
+
+
+def test_dashboard_period_comparison_and_eda_window():
+    with TestClient(app) as client:
+        res = client.get("/api/dashboard/summary?period_days=30")
+        assert res.status_code == 200
+        period = res.json()["period"]
+        assert period["period_days"] == 30
+        assert period["current"]["active_days"] <= 30
+        assert set(period["change_pct"]) == {"revenue", "units_sold", "inventory_turnover"}
+        assert client.get("/api/dashboard/summary?period_days=3").status_code == 422
+
+        eda = client.get("/api/eda?days=30").json()
+        span = pd.to_datetime(eda["window"]["end"]) - pd.to_datetime(eda["window"]["start"])
+        assert span.days <= 29
+
+
+def test_model_evaluation_matches_stored_metrics():
+    with TestClient(app) as client:
+        perf = client.get("/api/models/performance").json()
+        if not perf.get("trained"):
+            assert client.get("/api/models/evaluation").status_code == 400
+            return
+        ev = client.get("/api/models/evaluation").json()
+        stored = next(m for m in perf["comparison"] if m["model_key"] == perf["best_model_key"])
+        assert ev["model_key"] == perf["best_model_key"]
+        assert abs(ev["metrics"]["rmse"] - stored["rmse"]) < 1e-6
+        assert sum(b["count"] for b in ev["residual_histogram"]) == ev["test_rows"]
+        assert client.get("/api/models/evaluation?model_key=arima").status_code == 400
