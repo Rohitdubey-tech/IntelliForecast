@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# MLflow & Models
+mlruns/
+*.pkl
+*.joblib
+!data/models/.gitkeep
+
+# Data
+data/raw/*.csv
+data/raw/*.xlsx
+data/processed/*.csv
+!data/sample_retail_sales.csv
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# Environment & IDE
+.env
+.env.local
+.DS_Store
+.vscode/
+.idea/
+*.log
